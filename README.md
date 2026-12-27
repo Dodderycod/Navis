@@ -103,6 +103,21 @@ la nouvelle version à la main.
 ## Nouveautés
 
 <!-- Le contenu ci-dessous est recopié automatiquement depuis CHANGELOG.md par Publier.bat. -->
+### 0.6.1 — 27 décembre 2026
+
+#### Beaucoup moins de mémoire
+- Navis prend **environ 65 Mo au repos au lieu de 900 Mo** (mesuré avec un disque de 4,2 millions de fichiers indexés).
+- L'index de recherche reste sur le disque au lieu d'être chargé en entier. La recherche reste aussi rapide : quelques centièmes de seconde.
+- Les miniatures d'un dossier sont libérées quand on le quitte, et Navis rend la mémoire inutilisée à Windows dès que vous ne vous en servez plus.
+
+#### Plus rapide
+- Démarrage environ 30 % plus rapide.
+- La mise à jour de l'index attend que Navis ait démarré et laisse passer les autres programmes.
+
+#### À savoir
+- `Navis.exe` est plus gros (environ 180 Mo au lieu de 72) : il n'est plus compressé, ce qui économise 60 Mo de mémoire à chaque lancement.
+- L'index est reconstruit une fois au premier lancement (moins d'une minute, en arrière-plan).
+
 ### 0.6.0 — 27 décembre 2026
 
 #### Sélection
