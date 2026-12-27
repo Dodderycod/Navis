@@ -35,11 +35,18 @@ la nouvelle version à la main.
 |---|---|
 | **Onglets et volets** | Plusieurs onglets, et autant de volets que vous voulez côte à côte, empilés ou imbriqués ; glisser un onglet sur un bord pour créer un volet |
 | **Vue Détails** | Rapide même sur des dossiers de milliers de fichiers, tri naturel, taille des dossiers calculée en arrière-plan |
+| **Vue Icônes** | Miniatures des images, vidéos et documents, taille réglable avec Ctrl+molette |
+| **Sélection** | Au rectangle, en maintenant le clic gauche, dans toutes les vues ; par motif ou par type |
+| **Annuler / rétablir** | Ctrl+Z et Ctrl+Y pour renommer, déplacer, copier, créer et mettre à la Corbeille |
+| **Renommage en lot** | Modèles, numéros, dates, rechercher / remplacer, avec l'aperçu de chaque nom |
+| **Archives** | Compresser en ZIP, extraire zip, 7z, rar, tar, gz |
+| **Étiquettes** | Pastilles de couleur sur les fichiers et les dossiers, retrouvables par la recherche |
+| **Fil d'Ariane** | Chaque dossier du chemin est cliquable, avec la liste de ses sous-dossiers |
 | **Dossiers dépliables** | Flèche ▸ devant chaque dossier pour voir son contenu sans y entrer (Alt+clic : tous les sous-niveaux) |
 | **Vue en colonnes** | Comme le Finder de macOS : chaque dossier sélectionné s'ouvre dans une colonne à droite |
 | **Aperçus** | Images, texte, PDF, Word / Excel / PowerPoint, modèles 3D (STL, OBJ) dans le panneau d'aperçu (F7) |
 | **Aperçu rapide** | Barre Espace, avec une animation de zoom |
-| **Recherche** | `*.exe`, `*.(png\|jpg)`, `taille:>100mo`, `date:<7j`, `regex:`… dans le dossier courant et ses sous-dossiers |
+| **Recherche** | `*.exe`, `*.(png\|jpg)`, `taille:>100mo`, `date:<7j`, `contenu:facture`, `regex:`… dans le dossier courant et ses sous-dossiers ; filtre rapide du dossier affiché |
 | **Index** | Résultats en moins d'un quart de seconde sur tout un disque, mis à jour en direct |
 | **Lecteurs** | Tous les disques, clés USB et lecteurs réseau dans le panneau latéral, avec leur espace libre |
 | **Menu Windows** | Le vrai menu clic droit (7-Zip, Git, Envoyer vers…), en plus des actions de Navis |
@@ -51,7 +58,12 @@ la nouvelle version à la main.
 
 | Raccourci | Action |
 |---|---|
+| F1 | Tous les raccourcis |
 | Espace | Aperçu rapide |
+| Clic gauche maintenu | Entourer des fichiers pour les sélectionner (Ctrl inverse, Maj ajoute) |
+| Ctrl+Z / Ctrl+Y | Annuler / rétablir |
+| Ctrl+A / Ctrl+I | Tout sélectionner / inverser la sélection |
+| + (pavé numérique) | Sélectionner par motif |
 | Ctrl+T / Ctrl+W | Nouvel onglet / fermer l'onglet |
 | Ctrl+Maj+T | Rouvrir le dernier onglet fermé |
 | Ctrl+Tab | Onglet suivant |
@@ -59,13 +71,16 @@ la nouvelle version à la main.
 | F6 / Tab | Deux volets côte à côte / volet suivant |
 | Ctrl+1 / Ctrl+2 | Copier / déplacer vers l'autre volet |
 | Ctrl+F | Rechercher dans le dossier |
+| Ctrl+Maj+F | Filtrer le dossier affiché |
+| F4 | Écrire un chemin |
 | Droite / Gauche | Déplier / replier un dossier |
 | Alt+Gauche / Alt+Droite | Précédent / Suivant |
 | Retour arrière | Dossier parent |
-| F2 | Renommer |
+| F2 | Renommer (plusieurs éléments : renommage en lot) |
 | Suppr / Maj+Suppr | Corbeille / suppression définitive |
 | Ctrl+Maj+N | Nouveau dossier |
-| Ctrl+Maj+L / Ctrl+Maj+D | Vue en colonnes / vue Détails |
+| Ctrl+Alt+G | Nouveau dossier avec la sélection |
+| Ctrl+Maj+D / L / M | Vue Détails / Colonnes / Icônes |
 | F7 / F8 | Panneau d'aperçu / panneau latéral |
 | Ctrl+D | Épingler le dossier à l'accès rapide |
 
@@ -78,6 +93,8 @@ la nouvelle version à la main.
 | `*.(png\|jpg)` | alternatives |
 | `rapport 2024` | les deux mots, n'importe où dans le nom |
 | `"mon fichier"` | texte avec espaces |
+| `contenu:facture`, `contenu:"deux mots"` | texte dans les fichiers (texte, Word, Excel, PowerPoint) |
+| `etiquette:rouge`, `etiquette:*` | éléments qui portent cette étiquette, ou n'importe laquelle |
 | `*.cs ~*.g.cs` | exclure |
 | `regex:^img\d+` | expression régulière |
 | `type:dossier`, `ext:png,jpg` | type ou extension |
@@ -86,6 +103,36 @@ la nouvelle version à la main.
 ## Nouveautés
 
 <!-- Le contenu ci-dessous est recopié automatiquement depuis CHANGELOG.md par Publier.bat. -->
+### 0.6.0 — 27 décembre 2026
+
+#### Sélection
+- **Sélection au rectangle** : maintenez le clic gauche et entourez les fichiers, dans les vues Détails, Colonnes et Icônes. Partez d'une zone vide ou d'à côté d'un nom ; près du bord, la liste défile toute seule. **Ctrl** inverse, **Maj** ajoute, **Échap** annule.
+- **Sélection multiple dans les colonnes** : Ctrl+clic, Maj+clic, Ctrl+A et rectangle.
+- La sélection et le défilement **ne se perdent plus** quand un fichier est ajouté, modifié ou supprimé dans le dossier.
+- **Entrée** ouvre tous les fichiers sélectionnés. **Ctrl+I** inverse la sélection, **+** (pavé numérique) sélectionne par motif (`*.jpg`, `note 1*`…), clic droit > **Sélectionner les éléments du même type**.
+
+#### Annuler et rétablir
+- **Ctrl+Z / Ctrl+Y** : renommer, déplacer, copier, créer, compresser, extraire et mettre à la Corbeille. Le menu Édition dit ce qui va être annulé.
+
+#### Nouveaux outils
+- **Renommage en lot** (F2 avec plusieurs éléments) : modèle, numéros, dates, rechercher / remplacer, casse, avec l'aperçu de chaque nom avant de valider.
+- **Compresser en ZIP** et **Extraire ici** (zip, 7z, rar, tar, gz…), avec avancement et annulation.
+- **Étiquettes de couleur** : clic droit > Étiquette. Elles suivent le fichier quand Navis le déplace ou le renomme.
+- **Nouveau dossier avec la sélection** (Ctrl+Alt+G) et **Dupliquer**.
+- **Empreintes** (MD5, SHA-1, SHA-256, SHA-512) pour vérifier un téléchargement.
+
+#### Affichage et navigation
+- **Vue Icônes** (Ctrl+Maj+M) avec les miniatures des images, vidéos et documents ; **Ctrl+molette** change leur taille.
+- **Fil d'Ariane** : cliquez sur un dossier du chemin pour y aller, sur la flèche qui le suit pour voir ses sous-dossiers, ou déposez-y des fichiers. F4 ou un clic dans la partie vide pour écrire le chemin.
+- **Filtre rapide** (Ctrl+Maj+F) : n'affiche que les fichiers du dossier qui correspondent, pendant la frappe.
+- **Recherche dans le contenu** : `contenu:facture` (texte, Word, Excel, PowerPoint). `etiquette:rouge` retrouve les éléments étiquetés.
+- **F1** affiche tous les raccourcis.
+
+#### Corrections
+- Échap dans la liste ne saute plus au premier fichier ; la touche Menu du clavier ouvre bien le menu.
+- Après une suppression, le clavier reste au même endroit, dans la même colonne.
+- Dans les noms qui contiennent « _ », les menus n'enlèvent plus ce caractère.
+
 ### 0.5.0 — 12 novembre 2026
 
 #### Onglets

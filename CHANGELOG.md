@@ -3,6 +3,36 @@
 Chaque version publiée a sa section ci-dessous ; le script `Publier.bat` reprend la section de la version
 pour les notes de la release GitHub et la page publique.
 
+## 0.6.0 — 27 décembre 2026
+
+### Sélection
+- **Sélection au rectangle** : maintenez le clic gauche et entourez les fichiers, dans les vues Détails, Colonnes et Icônes. Partez d'une zone vide ou d'à côté d'un nom ; près du bord, la liste défile toute seule. **Ctrl** inverse, **Maj** ajoute, **Échap** annule.
+- **Sélection multiple dans les colonnes** : Ctrl+clic, Maj+clic, Ctrl+A et rectangle.
+- La sélection et le défilement **ne se perdent plus** quand un fichier est ajouté, modifié ou supprimé dans le dossier.
+- **Entrée** ouvre tous les fichiers sélectionnés. **Ctrl+I** inverse la sélection, **+** (pavé numérique) sélectionne par motif (`*.jpg`, `note 1*`…), clic droit > **Sélectionner les éléments du même type**.
+
+### Annuler et rétablir
+- **Ctrl+Z / Ctrl+Y** : renommer, déplacer, copier, créer, compresser, extraire et mettre à la Corbeille. Le menu Édition dit ce qui va être annulé.
+
+### Nouveaux outils
+- **Renommage en lot** (F2 avec plusieurs éléments) : modèle, numéros, dates, rechercher / remplacer, casse, avec l'aperçu de chaque nom avant de valider.
+- **Compresser en ZIP** et **Extraire ici** (zip, 7z, rar, tar, gz…), avec avancement et annulation.
+- **Étiquettes de couleur** : clic droit > Étiquette. Elles suivent le fichier quand Navis le déplace ou le renomme.
+- **Nouveau dossier avec la sélection** (Ctrl+Alt+G) et **Dupliquer**.
+- **Empreintes** (MD5, SHA-1, SHA-256, SHA-512) pour vérifier un téléchargement.
+
+### Affichage et navigation
+- **Vue Icônes** (Ctrl+Maj+M) avec les miniatures des images, vidéos et documents ; **Ctrl+molette** change leur taille.
+- **Fil d'Ariane** : cliquez sur un dossier du chemin pour y aller, sur la flèche qui le suit pour voir ses sous-dossiers, ou déposez-y des fichiers. F4 ou un clic dans la partie vide pour écrire le chemin.
+- **Filtre rapide** (Ctrl+Maj+F) : n'affiche que les fichiers du dossier qui correspondent, pendant la frappe.
+- **Recherche dans le contenu** : `contenu:facture` (texte, Word, Excel, PowerPoint). `etiquette:rouge` retrouve les éléments étiquetés.
+- **F1** affiche tous les raccourcis.
+
+### Corrections
+- Échap dans la liste ne saute plus au premier fichier ; la touche Menu du clavier ouvre bien le menu.
+- Après une suppression, le clavier reste au même endroit, dans la même colonne.
+- Dans les noms qui contiennent « _ », les menus n'enlèvent plus ce caractère.
+
 ## 0.5.0 — 12 novembre 2026
 
 ### Onglets
