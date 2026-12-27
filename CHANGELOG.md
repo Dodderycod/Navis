@@ -3,6 +3,10 @@
 Chaque version publiée a sa section ci-dessous ; le script `Publier.bat` reprend la section de la version
 pour les notes de la release GitHub et la page publique.
 
+## 0.6.2 — 27 décembre 2026
+
+- Vue Icônes et aperçu : certains dossiers ne s'affichent plus sur un carré blanc.
+
 ## 0.6.1 — 27 décembre 2026
 
 ### Beaucoup moins de mémoire

@@ -103,6 +103,10 @@ la nouvelle version à la main.
 ## Nouveautés
 
 <!-- Le contenu ci-dessous est recopié automatiquement depuis CHANGELOG.md par Publier.bat. -->
+### 0.6.2 — 27 décembre 2026
+
+- Vue Icônes et aperçu : certains dossiers ne s'affichent plus sur un carré blanc.
+
 ### 0.6.1 — 27 décembre 2026
 
 #### Beaucoup moins de mémoire
